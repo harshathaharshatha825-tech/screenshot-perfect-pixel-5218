@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Study rules (streak, XP, levels, weekly quiz picking, dates) are pure functions in `src/lib/study/logic.ts`, tested in `src/test/study-logic.test.ts`. Why: pages stay thin and the rules stay testable.
+- Streaks, XP and progress are derived from `study_activities` (read per day through the `study_days` view); never store them as counters. Why: one source of truth, no drift.
+- All data reads/writes go through `src/hooks/use-study.ts` (query options + mutations) with the browser client under RLS; signed-in pages live under `src/routes/_authenticated/`, whose layout loader preloads the student's data. Why: one place for cache keys.
+- Quiz questions live in `src/lib/study/quiz-bank.ts` (correct answer first; options are shuffled when picked). No AI calls. Why: the owner wants no paid dependencies.
+- Shared screen pieces (Screen, FormDialog, Field, ProgressRing) are in `src/components/study/ui.tsx`.
