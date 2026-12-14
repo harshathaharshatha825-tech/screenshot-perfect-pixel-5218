@@ -88,8 +88,14 @@ export function Onboarding({ defaultName }: { defaultName: string }) {
   const qc = useQueryClient();
 
   const next = () => {
-    if (step === 0 && !name.trim()) return toast.error("Please enter your name.");
-    if (step === 1 && subjects.length === 0) return toast.error("Pick at least one subject.");
+    if (step === 0 && !name.trim()) {
+      toast.error("Please enter your name.");
+      return;
+    }
+    if (step === 1 && subjects.length === 0) {
+      toast.error("Pick at least one subject.");
+      return;
+    }
     setStep(step + 1);
   };
 

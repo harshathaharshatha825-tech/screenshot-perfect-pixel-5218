@@ -48,13 +48,22 @@ function ProfilePage() {
   const level = levelFromXp(totals.xp);
 
   const submit = () => {
-    if (!form.name.trim()) return toast.error("Please enter your name.");
-    if (form.subjects.length === 0) return toast.error("Pick at least one subject.");
+    if (!form.name.trim()) {
+      toast.error("Please enter your name.");
+      return;
+    }
+    if (form.subjects.length === 0) {
+      toast.error("Pick at least one subject.");
+      return;
+    }
     save.mutate({ id: profile.id, ...form, name: form.name.trim() }, { onSuccess: () => toast.success("Profile saved") });
   };
 
   const allowNotifications = async () => {
-    if (!("Notification" in window)) return toast.error("This browser doesn't support notifications.");
+    if (!("Notification" in window)) {
+      toast.error("This browser doesn't support notifications.");
+      return;
+    }
     const result = await Notification.requestPermission();
     if (result === "granted") toast.success("Notifications are on while StudyVerse is open.");
     else toast.error("Notifications are blocked in your browser settings.");

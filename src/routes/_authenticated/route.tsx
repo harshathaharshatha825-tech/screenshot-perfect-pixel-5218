@@ -71,7 +71,7 @@ function ShellError({ error, reset }: ErrorComponentProps) {
     <div className="grid min-h-screen place-items-center px-4 text-center">
       <div>
         <h1 className="text-xl font-bold">We couldn't load your study space</h1>
-        <p className="mt-1 text-sm text-muted-foreground">{error.message}</p>
+        <p className="mt-1 text-sm text-muted-foreground">{error instanceof Error ? error.message : "Please try again."}</p>
         <button
           className="mt-4 rounded-full bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground"
           onClick={() => {
